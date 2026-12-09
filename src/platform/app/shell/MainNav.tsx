@@ -14,14 +14,8 @@ import { Link, useRouterState, type LinkProps } from '@tanstack/react-router';
 import { useOpenPalette } from '@/platform/app/shell/paletteContext';
 import { Logo } from '@/platform/app/shell/Logo';
 import { inSection, moduleApps, sectionPath } from '@/platform/app/modules';
+import { railButton, railShape } from '@/platform/app/shell/railButton';
 import { APP_NAME } from '@/platform/app/data/config';
-
-const railShape =
-  'flex size-8 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring';
-const railButton = cn(
-  railShape,
-  'text-sidebar-foreground transition-colors hover:bg-sidebar-foreground/5 hover:text-sidebar-accent-foreground',
-);
 
 // Where the rail's tooltips open: beside a rail, below a phone's top bar.
 const TooltipSide = createContext<'right' | 'bottom'>('right');
@@ -114,6 +108,9 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
           <HugeiconsIcon icon={app.icon} size={16} />
         </RailLink>
       ));
+  // A module's own control on the rail (ModuleApp.shell): it draws its button and whatever that opens.
+  const moduleControls = (side: 'right' | 'bottom') =>
+    moduleApps.map(({ spec, app }) => app.shell && <app.shell key={spec.id} side={side} />);
   const settingsLink = import.meta.env.DEV && (
     <RailLink to={'/settings' as never} label='Studio settings' active={pathname === '/settings'}>
       <HugeiconsIcon icon={Settings01Icon} size={16} />
@@ -159,6 +156,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
           <RailButton label='Search' onClick={openPalette}>
             <HugeiconsIcon icon={Search01Icon} size={16} />
           </RailButton>
+          {moduleControls('bottom')}
           {menuButton}
         </nav>
       </TooltipSide.Provider>
@@ -175,6 +173,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
       <RailButton label='Search (⌘K)' onClick={openPalette}>
         <HugeiconsIcon icon={Search01Icon} size={16} />
       </RailButton>
+      {moduleControls('right')}
       <div className='h-2' />
       {/* With many modules the top group scrolls, so none is ever out of reach. */}
       <div className='flex min-h-0 flex-col items-center gap-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>

@@ -50,6 +50,26 @@ change such entries must update the catalog, source constants, dependency
 automation, and user documentation together, or record a deliberate exception
 with its threat, detection path, and reopening trigger.
 
+### VIII. Identity is verified, authority is checked at the server
+A service acts for a person only on an identity it verified itself (a signed
+assertion or a token it issued), never on a bare header or a client's claim.
+Every state-changing operation re-checks the caller's authority on the server,
+including for read-only clients, and a refusal reveals no protected content.
+Specs must name each identity, what it may do, and the test that proves a
+lesser identity is refused.
+
+### IX. Untrusted code never runs beside a credential
+Code that a reviewer or a branch can change (tests, build scripts, screen lists)
+runs under a principal that cannot read deployment credentials or write the
+repository it came from. A credential is scoped to the narrowest operation the
+platform allows; where the platform cannot enforce a restriction, the spec says
+so plainly and records the compensating control and how it was verified.
+
+### X. Authored work is never overwritten silently
+Generated output goes only to paths declared as generated. Concurrent writers
+are serialised or told about the conflict. Cleanup preserves anything a person
+made (a canvas, a note) and records where it went.
+
 ## Constraints
 - Follow the existing architecture and conventions of the repository.
 - Do not introduce new top-level dependencies without recording the reason in
@@ -59,4 +79,4 @@ with its threat, detection path, and reopening trigger.
 This constitution supersedes ad-hoc preferences. When a spec or plan conflicts
 with it, the constitution wins or the conflict is recorded as an open question.
 
-**Version**: 0.5.0
+**Version**: 0.6.0 (VIII–X added for VAS-1313, 2026-12-09)
