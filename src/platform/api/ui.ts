@@ -6,6 +6,8 @@ export type { ModuleApp } from '../app/modules.ts';
 export type { PaletteContext } from '../app/modules.ts';
 /** One entry a module adds to a prototype's menu. */
 export type { PrototypeAction } from '../app/modules.ts';
+/** The classes of one square button on the main navigation rail, for a module's ModuleApp.shell control. */
+export { railButton as railButtonClass } from '../app/shell/railButton.ts';
 /** The shell's not-found page. */
 export { NotFound } from '../app/shell/NotFound.tsx';
 /** A section's side navigation and its parts. */

@@ -95,6 +95,8 @@ If a capability needs a platform service the API does not offer, propose an addi
 
 A module reads its own `build.ts` data with `contribution<Data>(manifest, id)` from `#studio/data`; the manifest has no module-specific fields.
 
+`ModuleApp.shell` draws a module's own control on the main navigation rail, after Search, on every page: a button (styled with `railButtonClass` from `#studio/ui`) and whatever it opens. It receives `side`, where its menu should open (`right` of the rail, or `bottom` below a phone's top bar). It should render nothing when it has nothing to show. The shell hardcodes no module's control.
+
 `ModuleApp.navLabel` supplies a shorter navigation label while the declaration retains the full capability name.
 
 `ModuleApp.localOnly: true` restricts a module’s app contributions (rail, routes, home, and search) to local development. Published viewing sites omit them; the module’s source and configuration remain available.

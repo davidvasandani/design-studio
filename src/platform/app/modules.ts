@@ -65,6 +65,11 @@ export type ModuleApp = {
   palette?: ComponentType<PaletteContext>;
   // Where its palette groups sit among the other modules' groups, low first, when that differs from `order`.
   paletteOrder?: number;
+  // A control it adds to the main navigation rail, after Search: its own button and whatever that opens (a menu, a
+  // popover). Draw the button with railButtonClass from #studio/ui so it matches the rail. `side` is where anything
+  // it opens should appear: to the right of the rail, or below the top bar a phone has instead. It is drawn on every
+  // page, so it should render nothing when it has nothing to show.
+  shell?: ComponentType<{ side: 'right' | 'bottom' }>;
   /** @stable Where the shared Documentation address (/documentation) opens, instead of the Context & Skills browser. Receives the manifest; return undefined to leave the default. */
   landing?: (manifest: Manifest) => string | undefined;
 };
