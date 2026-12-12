@@ -70,6 +70,20 @@ Generated output goes only to paths declared as generated. Concurrent writers
 are serialised or told about the conflict. Cleanup preserves anything a person
 made (a canvas, a note) and records where it went.
 
+### XI. Sandboxed services are proven inside their own sandbox
+A service that runs under systemd hardening (seccomp, `ProtectSystem`,
+`RestrictSUIDSGID`, user switching) is verified with at least one smoke check
+that runs under the same properties, not only as an unconfined test user.
+Folder modes and ownership are declared in the deployment (tmpfiles,
+`StateDirectory`, `ReadWritePaths`) and must hold after every activation, not
+only after a restart. Subprocess shells start non-interactive with no rc files
+(`--norc --noprofile`, stdin not a socket).
+
+### XII. Status says what is true
+A status surface (an MCP tool, a dropdown) never implies a result that does not
+exist. When something has never succeeded, it says so and shows the real error;
+"showing an earlier version" names that version.
+
 ## Constraints
 - Follow the existing architecture and conventions of the repository.
 - Do not introduce new top-level dependencies without recording the reason in

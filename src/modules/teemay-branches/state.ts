@@ -12,7 +12,12 @@ export type Branch = {
   editors?: { email: string; name: string; via: 'studio' | 'mcp' }[];
   pr?: { number: number; url: string };
   owner?: string;
+  /** preview: the last preview job's result (queued, passed or failed). */
+  preview?: string;
+  /** Why the last preview could not be made. */
   previewError?: string;
+  /** The commit the live preview shows; null when the branch has never built. */
+  previewShows?: string | null;
 };
 export type StudioState = {
   me: { email: string; name: string; canEdit: boolean };
@@ -77,6 +82,17 @@ export function access(branch: Branch, me: StudioState['me']): string {
   return me.canEdit ? 'Editable through the Design Studio connector.' : 'Editable by Teemay’s operators. You can review it.';
 }
 
+/**
+ * What to say about a preview that could not be made, or nothing. It names the earlier save that is showing only when
+ * there is one: a branch that has never built has no preview to point at.
+ */
+export function previewNote(branch: Branch): string | undefined {
+  if (!branch.previewError) return undefined;
+  const reason = branch.previewError.split('\n')[0].slice(0, 200);
+  if (branch.previewShows) return `The last save could not be shown; the preview shows the earlier save ${branch.previewShows.slice(0, 12)}. ${reason}`;
+  return `No preview yet: this branch has not built. ${reason}`;
+}
+
 /** Other people on the branch, by name, without the person looking. */
 export function others(branch: Branch, me: StudioState['me']): string[] {
   return [...new Set((branch.editors ?? []).filter(e => e.email !== me.email).map(e => e.name))];
@@ -98,6 +114,8 @@ export function isStudioState(value: unknown): value is StudioState {
           typeof b.editable === 'boolean' &&
           typeof b.state === 'string' &&
           (b.previewUrl === undefined || typeof b.previewUrl === 'string') &&
+          (b.previewError === undefined || typeof b.previewError === 'string') &&
+          (b.previewShows === undefined || b.previewShows === null || typeof b.previewShows === 'string') &&
           (b.pr === undefined || (b.pr !== null && typeof b.pr.number === 'number' && typeof b.pr.url === 'string')) &&
           (b.editors === undefined ||
             (Array.isArray(b.editors) && b.editors.every(e => e && typeof e.email === 'string' && typeof e.name === 'string'))),

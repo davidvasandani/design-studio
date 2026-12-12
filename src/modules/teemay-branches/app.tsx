@@ -25,6 +25,7 @@ import {
   groupBranches,
   isStudioState,
   others,
+  previewNote,
   previewPath,
   type Branch,
   type StudioState,
@@ -98,6 +99,7 @@ function Row({ branch, me, current, onOpen }: { branch: Branch; me: StudioState[
   const badge = branch.check || branch.editable ? checkBadge(branch.check) : null;
   const mayEdit = branch.editable && me.canEdit;
   const here = others(branch, me);
+  const note = previewNote(branch);
   return (
     <DropdownMenuItem onClick={onOpen} className='flex flex-col items-start gap-0.5 py-1.5' aria-current={current ? 'true' : undefined}>
       <span className='flex w-full items-center gap-2'>
@@ -118,7 +120,7 @@ function Row({ branch, me, current, onOpen }: { branch: Branch; me: StudioState[
       <span className='pl-[22px] text-xs text-muted-foreground'>
         {access(branch, me)}
         {here.length > 0 && ` ${here.join(', ')} ${here.length === 1 ? 'is' : 'are'} on it now.`}
-        {branch.previewError && ' The last save could not be shown; the preview is the save before it.'}
+        {note && ` ${note}`}
       </span>
     </DropdownMenuItem>
   );
