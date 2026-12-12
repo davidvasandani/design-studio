@@ -14,8 +14,11 @@ The module reads `GET /studio-api/state` on the studio's own origin every 20 sec
 
 ```
 { me: { email, name, canEdit }, main, handoffReady,
-  branches: [{ name, editable, state, previewUrl?, check?, editors?, pr?, previewError? }] }
+  branches: [{ name, editable, state, previewUrl?, check?, editors?, pr?, preview?, previewError?, previewShows? }] }
 ```
+
+`previewShows` is the commit the live preview shows, or `null` when the branch has never built. When `previewError` is
+set, the menu says the earlier save is showing only if `previewShows` names one, and otherwise that there is no preview yet.
 
 It posts `{ branch }` to `/studio-api/presence` every 30 seconds while someone who may edit has a studio branch's
 preview open, and `{ branch }` to `/studio-api/preview` when a developer's branch is chosen. If `/studio-api/state`

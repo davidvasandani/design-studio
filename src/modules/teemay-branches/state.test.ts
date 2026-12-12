@@ -1,7 +1,7 @@
 // What the branch control shows (state.ts). Run with `pnpm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { access, checkBadge, currentBranch, groupBranches, isStudioState, others, previewPath, type Branch } from './state.ts';
+import { access, checkBadge, currentBranch, groupBranches, isStudioState, others, previewNote, previewPath, type Branch } from './state.ts';
 
 const me = { email: 'chris@example.org', name: 'Chris', canEdit: true };
 const branches: Branch[] = [
@@ -75,4 +75,20 @@ test('only a well-formed answer from the connector is drawn', () => {
   ]) {
     assert.equal(isStudioState(bad), false, JSON.stringify(bad));
   }
+});
+
+test('a failed preview names the earlier save only when there is one', () => {
+  const base: Branch = { name: 'studio/x', editable: true, state: 'active' };
+  assert.equal(previewNote(base), undefined);
+  assert.equal(previewNote({ ...base, previewShows: 'abc' }), undefined);
+  const never = previewNote({ ...base, previewError: 'could not prepare the stand-in workspace\nmore', previewShows: null });
+  assert.match(never!, /^No preview yet: this branch has not built\. could not prepare the stand-in workspace$/);
+  assert.doesNotMatch(never!, /earlier|before/);
+  assert.match(previewNote({ ...base, previewError: 'sync failed' })!, /^No preview yet/);
+  assert.equal(
+    previewNote({ ...base, previewError: 'sync failed', previewShows: '4920568a48488823f6f7e6bbc352c840e219e65c' }),
+    'The last save could not be shown; the preview shows the earlier save 4920568a4848. sync failed',
+  );
+  assert.equal(isStudioState({ me, main: null, handoffReady: false, branches: [{ ...base, previewShows: null, previewError: 'x' }] }), true);
+  assert.equal(isStudioState({ me, main: null, handoffReady: false, branches: [{ ...base, previewShows: 5 }] }), false);
 });
