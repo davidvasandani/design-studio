@@ -69,6 +69,8 @@ so plainly and records the compensating control and how it was verified.
 Generated output goes only to paths declared as generated. Concurrent writers
 are serialised or told about the conflict. Cleanup preserves anything a person
 made (a canvas, a note) and records where it went.
+Undo requires explicit intent. Preserve the original save and attribute the
+reversal to the person who requested it.
 
 ### XI. Sandboxed services are proven inside their own sandbox
 A service that runs under systemd hardening (seccomp, `ProtectSystem`,
@@ -93,4 +95,4 @@ exist. When something has never succeeded, it says so and shows the real error;
 This constitution supersedes ad-hoc preferences. When a spec or plan conflicts
 with it, the constitution wins or the conflict is recorded as an open question.
 
-**Version**: 0.6.0 (VIII–X added for VAS-1313, 2026-12-09)
+**Version** 0.7.0 (explicit undo, 2026-12-17)

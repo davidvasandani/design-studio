@@ -192,6 +192,16 @@ function BranchControl({ side }: { side: 'right' | 'bottom' }) {
   const rows = (list: Branch[]) =>
     list.flatMap(b => [
       <Row key={b.name} branch={b} me={state.me} current={b.name === current.name} onOpen={() => void open(b)} />,
+      b.editable && (
+        <DropdownMenuItem
+          key={`${b.name} history`}
+          className='py-1 pl-[30px] text-xs text-muted-foreground'
+          aria-label={`About this branch, ${b.name}`}
+          onClick={() => window.location.assign(`${API}/history?branch=${encodeURIComponent(b.name)}`)}
+        >
+          About this branch
+        </DropdownMenuItem>
+      ),
       <PullRequest key={`${b.name} pr`} branch={b} />,
     ]);
   const label = `Branch: ${current.name}${current.editable && state.me.canEdit ? '' : ' (read-only)'}`;

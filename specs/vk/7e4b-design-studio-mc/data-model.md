@@ -1,0 +1,1 @@
+The source of truth is branch-local Git history. Each row identifies a commit, parent, time, message, author and changed paths. A restore adds an attributed commit referring to its target. The branch head, last save, count and projection follow normal save behavior. No schema migration or parallel history store.
