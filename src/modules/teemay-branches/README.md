@@ -23,9 +23,13 @@ set, the menu says the earlier save is showing only if `previewShows` names one,
 It posts `{ branch }` to `/studio-api/presence` every 30 seconds while someone who may edit has a studio branch's
 preview open, and `{ branch }` to `/studio-api/preview` when a developer's branch is chosen. If `/studio-api/state`
 answers 404, the module stops asking and draws nothing, so it is safe to enable in a studio with no connector. Any
-other failure is treated as passing: what is shown stays and the next refresh asks again. It stores nothing and changes no file.
+other failure is treated as passing: what is shown stays and the next refresh asks again. The control stores no local state between visits.
 
-Whether a person may edit is the connector's decision, made on the server for every edit. This control only reports it.
+Choose **About this branch** under a live Studio branch to open the connector's history page
+(`GET /studio-api/history?branch=…`). **Restore** undoes one save in a new commit. **Undo addition**
+removes a newly added file. Both take effect immediately. The page offers these actions only to editors
+and only for the latest eligible save to each file. A form posts to `/studio-api/restore` and the
+connector checks the signed-in editor and the selected save again before committing.
 
 The server side is in the homelab repository (`apps/teemay-studio-mcp`, `docs/teemay-studio-mcp.md`).
 

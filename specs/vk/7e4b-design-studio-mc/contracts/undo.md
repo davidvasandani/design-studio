@@ -1,0 +1,3 @@
+- edit_file requires path and user_message_verbatim plus the existing change arguments. An earlier blob yields a rollback refusal with a target and explicit-undo instructions.
+- revert_commit requires branch, full commit SHA and user_words. An editor receives a normal save result. The tool advertises destructiveHint.
+- GET /studio-api/history?branch=… renders a signed-in person's history. POST /studio-api/restore accepts a user-activated same-origin form with branch and commit. An editor's click supplies the action label for the audit trail. Recheck eligibility on submit.
